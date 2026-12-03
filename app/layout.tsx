@@ -36,11 +36,12 @@ const RootLayout = ({ children }: LayoutProps<"/">) => {
         >
           <SWRConfig value={swrConfig}>{children}</SWRConfig>
         </NextThemesProvider>
-        <Script
-          src="https://umami.heibuneko.tech/script.js"
-          data-website-id="5fd2c529-3e22-47b4-a8c5-4e9bca3e7d49"
-          strategy="afterInteractive"
-        />
+        {process.env.NODE_ENV === "production" && (
+          <Script
+            src="https://umami.heibuneko.tech/script.js"
+            data-website-id="5fd2c529-3e22-47b4-a8c5-4e9bca3e7d49"
+          />
+        )}
       </body>
     </html>
   );
